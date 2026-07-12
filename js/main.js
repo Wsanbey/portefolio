@@ -109,12 +109,12 @@ document.addEventListener('mouseleave', () => {
 // ===== TYPING EFFECT =====
 const typingElement = document.getElementById('typing-text');
 const phrases = [
-    'Desenvolvedor Back-end',
-    'Especialista em Automação',
-    'Arquiteto de Soluções',
-    'Full Stack Developer',
-    'Integração de APIs',
-    'Soluções com IA'
+    'Processos que trabalham sozinhos',
+    'Automação que gera economia',
+    'Sistemas que conectam tudo',
+    'APIs que escalam seu negócio',
+    'IA trabalhando para você',
+    'Código que entrega resultado'
 ];
 
 let phraseIndex = 0;
@@ -278,7 +278,7 @@ if (contactForm) {
         e.preventDefault();
         const btn = contactForm.querySelector('button');
         const originalHTML = btn.innerHTML;
-        btn.innerHTML = '<span>Mensagem Enviada!</span><i class="fas fa-check"></i>';
+        btn.innerHTML = '<span>Recebido! Vou te responder em breve</span><i class="fas fa-check"></i>';
         btn.style.background = 'linear-gradient(135deg, #00c853, #009624)';
         btn.disabled = true;
         setTimeout(() => {
