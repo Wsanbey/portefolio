@@ -13,30 +13,32 @@ class Particle {
     constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 0.5;
-        this.speedX = (Math.random() - 0.5) * 0.4;
-        this.speedY = (Math.random() - 0.5) * 0.4;
-        this.opacity = Math.random() * 0.5 + 0.1;
+        this.size = Math.random() * 1.8 + 0.4;
+        this.speedX = (Math.random() - 0.5) * 0.25;
+        this.speedY = (Math.random() - 0.5) * 0.25;
+        this.opacity = Math.random() * 0.4 + 0.08;
+        this.drift = Math.random() * Math.PI * 2;
+        this.driftSpeed = (Math.random() - 0.5) * 0.005;
     }
 
     update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
+        this.drift += this.driftSpeed;
+        this.x += this.speedX + Math.sin(this.drift) * 0.12;
+        this.y += this.speedY + Math.cos(this.drift) * 0.12;
 
-        if (this.x > canvas.width) this.x = 0;
-        if (this.x < 0) this.x = canvas.width;
-        if (this.y > canvas.height) this.y = 0;
-        if (this.y < 0) this.y = canvas.height;
+        if (this.x > canvas.width + 10) this.x = -10;
+        if (this.x < -10) this.x = canvas.width + 10;
+        if (this.y > canvas.height + 10) this.y = -10;
+        if (this.y < -10) this.y = canvas.height + 10;
 
-        // Mouse interaction
         if (mouse.x !== null) {
             const dx = mouse.x - this.x;
             const dy = mouse.y - this.y;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 150) {
-                const force = (150 - dist) / 150;
-                this.x -= dx * force * 0.01;
-                this.y -= dy * force * 0.01;
+            if (dist < 140) {
+                const force = (140 - dist) / 140;
+                this.x -= dx * force * 0.008;
+                this.y -= dy * force * 0.008;
             }
         }
     }
@@ -44,7 +46,7 @@ class Particle {
     draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 180, 255, ${this.opacity})`;
+        ctx.fillStyle = `rgba(108, 159, 255, ${this.opacity})`;
         ctx.fill();
     }
 }
@@ -65,9 +67,9 @@ function connectParticles() {
             const dist = Math.sqrt(dx * dx + dy * dy);
 
             if (dist < 120) {
-                const opacity = (1 - dist / 120) * 0.15;
+                const opacity = (1 - dist / 120) * 0.12;
                 ctx.beginPath();
-                ctx.strokeStyle = `rgba(0, 180, 255, ${opacity})`;
+                ctx.strokeStyle = `rgba(108, 159, 255, ${opacity})`;
                 ctx.lineWidth = 0.5;
                 ctx.moveTo(particles[a].x, particles[a].y);
                 ctx.lineTo(particles[b].x, particles[b].y);
@@ -202,7 +204,7 @@ function revealOnScroll() {
     revealElements.forEach(el => {
         const elementTop = el.getBoundingClientRect().top;
         const windowHeight = window.innerHeight;
-        if (elementTop < windowHeight - 60) {
+        if (elementTop < windowHeight - 80) {
             el.classList.add('active');
         }
     });
@@ -279,7 +281,7 @@ if (contactForm) {
         const btn = contactForm.querySelector('button');
         const originalHTML = btn.innerHTML;
         btn.innerHTML = '<span>Recebido! Vou te responder em breve</span><i class="fas fa-check"></i>';
-        btn.style.background = 'linear-gradient(135deg, #00c853, #009624)';
+        btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
         btn.disabled = true;
         setTimeout(() => {
             btn.innerHTML = originalHTML;
@@ -292,11 +294,11 @@ if (contactForm) {
 
 // ===== STAGGER REVEAL =====
 function staggerReveal() {
-    const groups = document.querySelectorAll('.philosophy-grid, .skills-grid, .projects-grid');
+    const groups = document.querySelectorAll('.philosophy-grid, .skills-grid, .projects-grid, .experience-timeline, .about-stats-row');
     groups.forEach(group => {
         const items = group.querySelectorAll('.reveal');
         items.forEach((item, index) => {
-            item.style.transitionDelay = `${index * 0.1}s`;
+            item.style.transitionDelay = `${index * 0.12}s`;
         });
     });
 }
